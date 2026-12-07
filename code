@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CaloriX">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Akıllı beslenme ve kalori takip uygulaması">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<title>CaloriX — Akıllı Beslenme ve Kalori Takibi</title>
+<style>
+:root{--bg:#090b10;--in:#0d121c;--bd:rgba(255,255,255,.08);--b2:rgba(255,255,255,.16);--tx:#f3f6fc;--mu:#94a3b8;--ac:#5eead4;--nv:68px;--r:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden}
+body{min-height:100vh;padding-bottom:calc(var(--nv) + env(safe-area-inset-bottom,0px) + 40px);background-image:radial-gradient(900px 500px at 10% -10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(800px 500px at 100% 0,rgba(16,185,129,.13),transparent 55%)}
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(9,11,16,.6);border-bottom:1px solid rgba(255,255,255,.06);padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;display:flex;align-items:center;justify-content:space-between}
+.br{display:flex;align-items:center;gap:10px}
+.bg{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#10b981);display:grid;place-items:center;font-weight:800;color:#061018;box-shadow:0 8px 24px rgba(56,189,248,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.bt{font-size:18px;font-weight:700}.bs{font-size:11px;color:var(--mu)}
+.btn{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--tx);border-radius:12px;padding:9px 14px;min-height:40px;font:600 13px inherit;font-family:inherit;cursor:pointer;transition:transform .12s,background .15s}
+.btn:hover{background:rgba(255,255,255,.09)}.btn:active{transform:scale(.97)}
+.pri{background:linear-gradient(135deg,#38bdf8,#34d399);color:#041017;border:0;box-shadow:0 8px 22px rgba(56,189,248,.35)}
+.dng{background:rgba(244,63,94,.12);color:#fda4af;border-color:rgba(244,63,94,.28)}
+.wrap{max-width:680px;margin:0 auto;padding:16px}.tab{display:none}.tab.on{display:block;animation:fi .2s}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 45%),rgba(17,22,34,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.09);padding:18px;margin-bottom:14px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 20px 44px rgba(0,0,0,.4)}
+.ct{font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#cbd5e1;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ct .mu{text-transform:none;letter-spacing:0}
+.mu{color:var(--mu);font-size:12.5px}.num{font-variant-numeric:tabular-nums}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rw{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.rg{position:relative;width:148px;height:148px;flex-shrink:0}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rv,.sn{background:linear-gradient(135deg,#fff,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv{font-size:26px;font-weight:800;line-height:1.1}#ring{filter:drop-shadow(0 0 8px rgba(56,189,248,.55))}
+.st{flex:1;min-width:180px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ms{background:rgba(255,255,255,.035);border:1px solid var(--bd);border-radius:16px;padding:10px}.ms .k{font-size:11px;color:var(--mu)}.ms .v{font-size:16px;font-weight:700;margin-top:3px}
+.mh{display:flex;justify-content:space-between;font-size:12.5px;margin:12px 0 5px}.tr{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}.fl{height:100%;border-radius:99px;transition:width .3s}
+.sc{display:flex;align-items:center;gap:14px}.sn{font-size:38px;font-weight:800;line-height:1}
+.mg{border:1px solid var(--bd);background:rgba(255,255,255,.035);border-radius:16px;padding:12px;margin-top:10px}
+.mgh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+.mb{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(94,234,212,.14);color:#99f6e4}
+.mr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.06)}.mr:last-child{border:0}
+.mn{font-size:13.5px;font-weight:600}.mm{font-size:11.5px;color:var(--mu);margin-top:2px}
+.del{border:0;background:rgba(244,63,94,.14);color:#fda4af;border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer}
+.star{border:0;background:0;font-size:20px;cursor:pointer;color:var(--mu);padding:4px}.star.on{color:#fbbf24}
+.g2,.g3{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:5px}
+input,select{width:100%;background:rgba(5,8,14,.7);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:11px 12px;font:14px inherit;font-family:inherit;outline:0}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(94,234,212,.18)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin:10px 0}
+.chip{white-space:nowrap;border:1px solid var(--bd);background:rgba(255,255,255,.04);color:var(--mu);border-radius:99px;padding:7px 13px;font:600 12px inherit;font-family:inherit;cursor:pointer}.chip.on{background:rgba(94,234,212,.14);color:#99f6e4;border-color:rgba(94,234,212,.4)}
+.fi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--bd);margin-bottom:8px}
+.cups{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}.cup{width:30px;height:36px;border-radius:6px 6px 10px 10px;border:1px solid var(--bd);background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:11px;color:var(--mu)}.cup.f{background:rgba(56,189,248,.22);border-color:rgba(56,189,248,.55)}
+.sb{background:rgba(255,255,255,.035);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-top:10px}
+.wk{display:flex;align-items:flex-end;gap:8px;height:110px}.wk div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10px;color:var(--mu)}.wk i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#38bdf8,#10b981);min-height:3px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;margin-bottom:8px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.035);color:var(--tx);font:inherit;cursor:pointer}
+.hd.on{border-color:rgba(94,234,212,.5);background:rgba(94,234,212,.08)}
+.sig{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:12px;padding:18px;border-radius:18px;background:linear-gradient(135deg,rgba(94,234,212,.08),rgba(56,189,248,.06)),rgba(23,30,46,.8);border:1px solid var(--b2)}
+.sl{font-size:10px;letter-spacing:2px;color:var(--ac);font-weight:700}.sm{font-size:17px;font-weight:800}
+.ssv{width:100%;max-width:280px;height:auto;}
+.sp{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1s ease-out forwards;animation-delay:calc(var(--i)*.1s + .2s)}
+@keyframes dr{to{stroke-dashoffset:0}}
+.nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:var(--nv);z-index:40;background:rgba(14,19,30,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:grid;grid-template-columns:repeat(5,1fr)}
+.nb{border:0;background:0;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 10.5px inherit;font-family:inherit;cursor:pointer}.nb span:first-child{font-size:19px;transition:transform .15s}
+.nb.on{color:#5eead4}.nb.on span:first-child{transform:translateY(-2px) scale(1.12);filter:drop-shadow(0 0 8px rgba(94,234,212,.6))}
+.toast{position:fixed;bottom:calc(var(--nv) + env(safe-area-inset-bottom,0px) + 26px);left:50%;transform:translate(-50%,16px);background:#1e293b;border:1px solid var(--b2);padding:10px 16px;border-radius:99px;font:600 12.5px inherit;font-family:inherit;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:92vw}.toast.on{opacity:1;transform:translate(-50%,0)}
+video,canvas,.pv{width:100%;border-radius:14px;border:1px solid var(--bd);background:#05070b;margin-top:8px}
+@media(max-width:480px){.g2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sp{animation:none;stroke-dashoffset:0}.tab.on{animation:none}}
+</style></head><body>
+<header class="top"><div class="br"><div class="bg">CX</div><div><div class="bt">CaloriX</div><div class="bs">Dünya & Türk Mutfağı • 3M+ Ürün</div></div></div><button class="btn dng" id="reset" type="button">Günü Sıfırla</button></header>
+<main class="wrap">
+
+<section id="t-panel" class="tab on">
+<div class="card"><div class="ct"><span>Günlük Kalori Özeti</span><span class="mu" id="goal"></span></div>
+<div class="rw"><div class="rg"><svg width="148" height="148" viewBox="0 0 148 148"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><circle cx="74" cy="74" r="60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/><circle id="ring" cx="74" cy="74" r="60" fill="none" stroke="url(#cg)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 74 74)" style="transition:stroke-dashoffset .4s"/></svg><div class="rc"><div class="rv num" id="rem">0</div><div class="mu">Kalan kcal</div></div></div>
+<div class="st"><div class="ms"><div class="k">Alınan</div><div class="v num" id="sC"></div></div><div class="ms"><div class="k">Kalan</div><div class="v num" id="sR"></div></div><div class="ms"><div class="k">Hedef</div><div class="v num" id="sT"></div></div></div></div>
+<div class="mh"><span>Protein</span><span class="num" id="pT"></span></div><div class="tr"><div class="fl" id="pB" style="background:#10b981"></div></div>
+<div class="mh"><span>Karbonhidrat</span><span class="num" id="cT"></span></div><div class="tr"><div class="fl" id="cB" style="background:#38bdf8"></div></div>
+<div class="mh"><span>Yağ</span><span class="num" id="fT"></span></div><div class="tr"><div class="fl" id="fB" style="background:#f59e0b"></div></div></div>
+<div class="card"><div class="ct"><span>Beslenme Skoru</span><span class="mu" id="streak"></span></div><div class="sc"><div class="sn num" id="score">0</div><div><div style="font-weight:700" id="scL"></div><div class="mu">Kalori uyumu, protein, su ve öğün çeşitliliği</div></div></div></div>
+<div class="card"><div class="ct"><span>Öğün Dağılımı</span><span class="mu">hedefe göre</span></div><div id="split"></div></div>
+<div class="card"><div class="ct"><span id="wTitle">Su Takibi</span><span class="mu num" id="wT"></span></div><div class="cups" id="cups"></div><div class="row"><button class="btn pri" id="wAdd" type="button">+200 ml</button><button class="btn" id="wUndo" type="button">−200 ml</button></div></div>
+<div class="card"><div class="ct"><span>Son 7 Gün</span><span class="mu" id="avg"></span></div><div class="wk" id="wk"></div></div>
+<div class="card"><div class="ct"><span>Bugünkü Öğünlerim</span><span class="mu" id="mCnt"></span></div><div id="meals"></div></div>
+</section>
+
+<section id="t-search" class="tab">
+<div class="card"><div class="ct"><span>Yemek & İçecek Ara</span><span class="mu">Yerel + Open Food Facts (3M+)</span></div>
+<div class="row"><div style="flex:1;min-width:150px"><input id="q" type="search" placeholder="mercimek, ramen, çikolata…" autocomplete="off"></div><button class="btn pri" id="live" type="button">Canlı Ara</button></div>
+<div class="row" style="margin-top:8px"><select id="meal" style="flex:1;width:auto"><option>Kahvaltı</option><option>Öğle</option><option selected>Akşam</option><option>Ara Öğün</option></select>
+<select id="mul" style="width:90px" aria-label="Porsiyon"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<input id="gram" type="number" min="1" value="100" style="width:84px" aria-label="Gram"><span class="mu">g (canlı)</span></div>
+<div class="chips" id="chips"></div><div id="res"></div><button class="btn" id="more" type="button" style="width:100%;display:none">Daha fazla canlı sonuç</button></div>
+<div class="card"><div class="ct">Barkod ile Ekle</div><div class="row"><input id="bc" inputmode="numeric" placeholder="Barkod no" style="flex:1;min-width:140px"><button class="btn pri" id="bcGo" type="button">Getir</button><button class="btn" id="bcScan" type="button">Tara</button></div><video id="bv" autoplay playsinline muted hidden></video><div id="bcR" class="mu" style="margin-top:8px"></div></div>
+<div class="card"><div class="ct">Özel Yemek Ekle</div><form id="cf">
+<div class="g2"><div><label for="cN">Ad</label><input id="cN" required></div><div><label for="cP">Porsiyon</label><input id="cP" required placeholder="1 kase (250g)"></div></div>
+<div class="g2" style="margin-top:10px"><div><label for="cM">Öğün</label><select id="cM"><option>Kahvaltı</option><option>Öğle</option><option>Akşam</option><option>Ara Öğün</option></select></div><div><label for="cK">Kalori</label><input id="cK" type="number" min="0" required></div></div>
+<div class="g3" style="margin-top:10px"><div><label for="cPr">Protein</label><input id="cPr" type="number" min="0" step=".1" required></div><div><label for="cC">Karb.</label><input id="cC" type="number" min="0" step=".1" required></div><div><label for="cF">Yağ</label><input id="cF" type="number" min="0" step=".1" required></div></div>
+<button class="btn pri" type="submit" style="margin-top:12px;width:100%">Kaydet ve Ekle</button></form></div>
+</section>
+
+<section id="t-ai" class="tab">
+<div class="card"><div class="ct">"Ne Yesem?" Öğün Önerici</div>
+<p class="mu" style="margin-top:0">Kalan kalori ve proteine göre her seferinde farklı kombinasyonlar üretir.</p>
+<div class="chips" id="modes"><button class="chip on" data-m="bal" type="button">Dengeli</button><button class="chip" data-m="pro" type="button">Yüksek protein</button><button class="chip" data-m="light" type="button">Hafif</button></div>
+<div class="row"><select id="sMeal" style="flex:1;width:auto" aria-label="Öğün"><option>Kahvaltı</option><option>Öğle</option><option selected>Akşam</option><option>Ara Öğün</option></select><button class="btn pri" id="sug" type="button">Öneri Üret</button></div>
+<div id="sugL"></div></div>
+<div class="card"><div class="ct">Kamera & Gemini AI Analizi</div><p class="mu" style="margin-top:0">Fotoğraftan yemek ve kalori tahmini (tahmindir).</p>
+<label for="key">Gemini API Anahtarı (yalnızca cihazında)</label><input id="key" type="password" placeholder="AIza…" autocomplete="off">
+<div class="row" style="margin-top:10px"><button class="btn" id="camOn" type="button">Kamera</button><button class="btn" id="snap" type="button">Çek</button><label class="btn" style="margin:0;cursor:pointer">Yükle<input id="up" type="file" accept="image/*" hidden></label></div>
+<video id="vid" autoplay playsinline muted hidden></video><canvas id="cv" hidden></canvas><img id="pv" class="pv" alt="Önizleme" hidden>
+<button class="btn pri" id="an" type="button" style="margin-top:10px;width:100%">Gemini ile Analiz Et</button><div id="aiR" class="sb" hidden></div></div>
+</section>
+
+<section id="t-hist" class="tab">
+<div class="card"><div class="ct"><span>Geçmiş</span><span class="mu" id="hInfo"></span></div><div id="hList"></div></div>
+<div class="card" id="hDetail" hidden></div>
+</section>
+
+<section id="t-profile" class="tab">
+<div class="card"><div class="ct">Profil ve Hedef (Mifflin-St Jeor)</div><form id="pf">
+<div class="g2"><div><label for="pG">Cinsiyet</label><select id="pG"><option value="male">Erkek</option><option value="female">Kadın</option></select></div><div><label for="pA">Yaş</label><input id="pA" type="number" min="10" max="100" required></div></div>
+<div class="g2" style="margin-top:10px"><div><label for="pH">Boy (cm)</label><input id="pH" type="number" min="120" max="230" required></div><div><label for="pW">Kilo (kg)</label><input id="pW" type="number" min="30" max="250" step=".1" required></div></div>
+<div class="g2" style="margin-top:10px"><div><label for="pAc">Aktivite</label><select id="pAc"><option value="1.2">Hareketsiz</option><option value="1.375">Az aktif</option><option value="1.55">Orta aktif</option><option value="1.725">Çok aktif</option><option value="1.9">Aşırı aktif</option></select></div>
+<div><label for="pGo">Hedef</label><select id="pGo"><option value="lose">Kilo Verme (−400)</option><option value="maintain">Kilo Koruma</option><option value="gain">Kas Kazanma (+350)</option></select></div></div>
+<button class="btn pri" type="submit" style="margin-top:12px;width:100%">Kaydet (kiloyu günlüğe de işler)</button></form>
+<div class="mu num" id="info" style="margin-top:10px;line-height:1.7"></div></div>
+<div class="card"><div class="ct"><span>Kilo Takibi</span><span class="mu" id="wDelta"></span></div><div id="wChart"></div></div>
+<div class="card"><div class="ct">Veri Yönetimi</div><div class="row"><button class="btn" id="exp" type="button">Dışa Aktar</button><label class="btn" style="margin:0;cursor:pointer">İçe Aktar<input id="imp" type="file" accept="application/json" hidden></label></div></div>
+<div class="card"><div class="ct">Gizlilik ve Veri Politikası</div>
+<p class="mu" style="line-height:1.6;margin:0">Profil, su, geçmiş ve öğün kayıtların yalnızca tarayıcının <strong>localStorage</strong> alanında tutulur; sunucuya otomatik gönderilmez. Canlı arama/barkod sorgusunda yalnızca arama kelimesi veya barkod Open Food Facts'e, analizde yalnızca seçtiğin fotoğraf Google Gemini'ye iletilir. CaloriX tıbbi tavsiye vermez; değerler tahminidir.</p>
+<div class="sig"><div class="sl">GELİŞTİRİCİ</div><div class="sm">Hasan Deniz Gürel</div><div class="mu" style="margin-bottom:6px">Genç Yazılım Girişimcisi</div>
+<img class="ssv" src="data:image/png;base64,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" alt="Hasan Deniz Gürel imzası" role="img" style="max-width:240px;width:100%;height:auto;filter:drop-shadow(0 0 7px rgba(94,234,212,.4));opacity:.92;">
+<div class="mu" style="font-size:10.5px">CaloriX v3.2 • © 2026</div></div></div>
+</section>
+</main>
+<nav class="nav" aria-label="Alt gezinme"><button class="nb on" data-t="panel" type="button"><span>📊</span><span>Panel</span></button><button class="nb" data-t="search" type="button"><span>🍽️</span><span>Ara</span></button><button class="nb" data-t="ai" type="button"><span>✨</span><span>AI</span></button><button class="nb" data-t="hist" type="button"><span>🗓️</span><span>Geçmiş</span></button><button class="nb" data-t="profile" type="button"><span>👤</span><span>Profil</span></button></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){"use strict";
+var $=function(i){return document.getElementById(i)},KEY="CaloriX_State_v3",TR="Türk Mutfağı",WD="Dünya Mutfağı",SM="Smoothie & İçecek",KT="Kahvaltı & Tatlı",FV="★ Favoriler";
+var DB=[["Mercimek Çorbası","1 kase (200 ml)",130,7,20,2.5,TR],["Kuru Fasulye","1 tabak (250g)",290,15,42,6,TR],["Pirinç Pilavı","1 porsiyon (180g)",240,4.5,48,3.5,TR],["Bulgur Pilavı","1 porsiyon (180g)",210,6,39,3,TR],["Izgara Tavuk Göğsü","150g",248,46,0,5.4,TR],["Adana Kebap","180g",440,28,6,33,TR],["İskender Kebap","300g",680,36,48,38,TR],["Mantı","250g",410,17,54,14,TR],["Karnıyarık","220g",320,14,18,21,TR],["Ev Yoğurdu","200g",122,7,9,6.5,TR],["Yaprak Sarma","6 adet (150g)",210,4,22,11.5,TR],["Çoban Salata","180g",95,2,9,5.5,TR],["Lahmacun","1 adet",215,10,25,8,TR],["Izgara Köfte","6 adet (150g)",340,28,6,23,TR],["Nohutlu Pilav","200g",270,8,46,5.5,TR],["Izgara Somon","150g",310,34,0,19,WD],["Simit","1 adet (100g)",290,9,52,5,KT],["Haşlanmış Yumurta","1 adet",78,6.3,.6,5.3,KT],["Menemen","220g",235,11,12,16,KT],["Beyaz Peynir","60g",155,10,1,12.5,KT],["Sütlaç","180g",245,6,38,7.5,KT],["Baklava","2 dilim",330,5,40,17,KT],["Yulaf Lapası","250g",210,8,34,4.5,KT],["Tam Buğday Ekmeği","1 dilim",85,3.5,15,.8,KT],["Sushi Roll","6 parça",295,13,38,9.5,WD],["Tonkotsu Ramen","450g",540,24,58,23,WD],["Margherita Pizza","2 dilim",470,19,56,18,WD],["Chicken Taco","2 adet",360,26,32,13.5,WD],["Ribeye Steak","200g",520,45,0,37,WD],["Caesar Salata (Tavuk)","250g",370,28,14,22,WD],["Muz Yulaf Smoothie","350 ml",310,24,38,6.5,SM],["Türk Çayı (şekersiz)","100 ml",2,0,.4,0,SM],["Ayran","200 ml",76,4.2,4.5,4.5,SM],["Latte","250 ml",115,6.5,10,5,SM]].map(function(r,i){return{id:"d"+i,name:r[0],portion:r[1],kcal:r[2],p:r[3],c:r[4],f:r[5],cat:r[6]}});
+var ML=["Kahvaltı","Öğle","Akşam","Ara Öğün"],SH={"Kahvaltı":.25,"Öğle":.35,"Akşam":.3,"Ara Öğün":.1},CATS=["Tümü",FV,TR,WD,SM,KT];
+function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+var today=function(){return iso(new Date())};
+var def=function(){return{profile:{gender:"male",age:18,height:178,weight:72,activity:1.55,goal:"maintain"},waterMl:0,meals:[],customFoods:[],fav:[],wlog:{},hist:{},days:{},geminiApiKey:"",date:today()}};
+function sum(l){return l.reduce(function(a,m){a.kcal+=+m.kcal||0;a.p+=+m.p||0;a.c+=+m.c||0;a.f+=+m.f||0;return a},{kcal:0,p:0,c:0,f:0})}
+function load(){var s=def();try{var p=JSON.parse(localStorage.getItem(KEY)||"null");if(p){s=Object.assign(s,p);s.profile=Object.assign(def().profile,p.profile||{});["meals","customFoods","fav"].forEach(function(k){if(!Array.isArray(s[k]))s[k]=[]});["hist","wlog","days"].forEach(function(k){if(!s[k]||typeof s[k]!=="object")s[k]={}})}}catch(e){}
+if(s.date!==today()){if(s.meals.length||s.waterMl)s.days[s.date]={meals:s.meals,water:s.waterMl,kcal:Math.round(sum(s.meals).kcal)};s.meals=[];s.waterMl=0;s.date=today()}return s}
+var S=load();
+function kcalOf(d){return S.days[d]?S.days[d].kcal:(S.hist[d]||0)}
+function save(){try{var k=Math.round(sum(S.meals).kcal);S.hist[S.date]=k;if(S.meals.length||S.waterMl)S.days[S.date]={meals:S.meals,water:S.waterMl,kcal:k};else delete S.days[S.date];localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2300)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function targets(p){var w=+p.weight||70,h=+p.height||175,a=+p.age||20,b=10*w+6.25*h-5*a+(p.gender==="female"?-161:5),t=Math.round(b*(+p.activity||1.55)),g="Kilo Koruma";
+if(p.goal==="lose"){t=Math.max(1200,t-400);g="Kilo Verme"}else if(p.goal==="gain"){t+=350;g="Kas Kazanma"}
+return{bmr:Math.round(b),kcal:t,p:Math.round(t*.28/4),c:Math.round(t*.44/4),f:Math.round(t*.28/9),goal:g,water:Math.max(1500,Math.round(w*35/100)*100)}}
+function bar(id,v,t){$(id).style.width=Math.min(100,v/Math.max(1,t)*100)+"%"}
+function score(T,C){var r=C.kcal/T.kcal,k=C.kcal?Math.max(0,40-Math.abs(1-r)*80):0,p=Math.min(30,C.p/T.p*30),w=Math.min(15,S.waterMl/T.water*15),m=new Set(S.meals.map(function(x){return x.meal})).size,v=Math.min(15,m*5);return Math.round(k+p+w+v)}
+function streak(){var n=0,d=new Date();if(!kcalOf(iso(d)))d.setDate(d.getDate()-1);while(kcalOf(iso(d))>0){n++;d.setDate(d.getDate()-1)}return n}
+function groupHTML(list,delIdx){var h="";ML.forEach(function(nm){var l=[];list.forEach(function(m,i){if((ML.indexOf(m.meal)<0?"Ara Öğün":m.meal)===nm)l.push([m,i])});if(!l.length)return;var t=sum(l.map(function(x){return x[0]}));
+h+='<div class="mg"><div class="mgh"><span class="mb">'+nm+'</span><span class="mu num">'+Math.round(t.kcal)+" kcal • P:"+t.p.toFixed(0)+" K:"+t.c.toFixed(0)+" Y:"+t.f.toFixed(0)+"</span></div>";
+l.forEach(function(x){var m=x[0];h+='<div class="mr"><div><div class="mn">'+esc(m.name)+' <span class="mu">('+esc(m.portion)+')</span></div><div class="mm num">'+Math.round(m.kcal)+" kcal • P "+(+m.p).toFixed(1)+" • K "+(+m.c).toFixed(1)+" • Y "+(+m.f).toFixed(1)+"</div></div>"+(delIdx?'<button class="del" type="button" data-d="'+x[1]+'">Sil</button>':"")+"</div>"});h+="</div>"});return h}
+
+function render(){var T=targets(S.profile),C=sum(S.meals),rem=T.kcal-Math.round(C.kcal),ci=2*Math.PI*60,r=$("ring");
+r.style.strokeDasharray=ci.toFixed(2);r.style.strokeDashoffset=(ci*(1-Math.min(1,C.kcal/T.kcal))).toFixed(2);
+$("goal").textContent="Hedef: "+T.goal;$("rem").textContent=rem;$("sC").textContent=Math.round(C.kcal);$("sR").textContent=rem;$("sT").textContent=T.kcal;
+$("pT").textContent=C.p.toFixed(1)+"g / "+T.p+"g";$("cT").textContent=C.c.toFixed(1)+"g / "+T.c+"g";$("fT").textContent=C.f.toFixed(1)+"g / "+T.f+"g";bar("pB",C.p,T.p);bar("cB",C.c,T.c);bar("fB",C.f,T.f);
+var sc=score(T,C);$("score").textContent=sc;$("scL").textContent=sc>=80?"Mükemmel":sc>=60?"İyi gidiyorsun":sc>=35?"Geliştirilebilir":"Yeni başlıyorsun";$("streak").textContent="🔥 "+streak()+" günlük seri";
+$("split").innerHTML=ML.map(function(m){var v=sum(S.meals.filter(function(x){return x.meal===m})).kcal,t=T.kcal*SH[m];return'<div class="mh" style="margin-top:8px"><span>'+m+'</span><span class="num">'+Math.round(v)+" / "+Math.round(t)+' kcal</span></div><div class="tr"><div class="fl" style="width:'+Math.min(100,v/t*100)+"%;background:"+(v>t?"#f59e0b":"#38bdf8")+'"></div></div>'}).join("");
+var n=Math.floor(S.waterMl/200),tot=Math.max(Math.ceil(T.water/200),n),h="";for(var i=1;i<=tot;i++)h+='<div class="cup'+(i<=n?" f":"")+'">'+(i<=n?"💧":i)+"</div>";
+$("cups").innerHTML=h;$("wTitle").textContent="Su Takibi (Hedef: "+(T.water/1000).toFixed(1)+" L)";$("wT").textContent=S.waterMl+" / "+T.water+" ml";
+week(T);$("mCnt").textContent=S.meals.length+" öğün";$("meals").innerHTML=S.meals.length?groupHTML(S.meals,true):'<div class="mu">Henüz öğün yok. "Ara" sekmesinden ekle.</div>'}
+function week(T){var dn=["Pz","Pt","Sa","Ça","Pe","Cu","Ct"],h="",tot=0,cnt=0,mx=T.kcal;for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var v=i===0?Math.round(sum(S.meals).kcal):kcalOf(iso(d));if(v){tot+=v;cnt++}if(v>mx)mx=v;h+='<div><span class="num">'+(v||"")+'</span><i style="height:'+Math.round(v/mx*80)+'px"></i><span>'+dn[d.getDay()]+"</span></div>"}
+$("wk").innerHTML=h;$("avg").textContent=cnt?"Ort: "+Math.round(tot/cnt)+" kcal":"Veri yok"}
+
+var hSel="";
+function fmt(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"short"})}
+function history(){var T=targets(S.profile),keys={};Object.keys(S.days).forEach(function(k){keys[k]=1});Object.keys(S.hist).forEach(function(k){if(S.hist[k]>0)keys[k]=1});
+var list=Object.keys(keys).sort().reverse().slice(0,60);$("hInfo").textContent=list.length+" gün kayıtlı";
+$("hList").innerHTML=list.length?list.map(function(k){var v=kcalOf(k);return'<button class="hd'+(k===hSel?" on":"")+'" type="button" data-h="'+k+'"><span><b>'+fmt(k)+(k===today()?" (bugün)":"")+'</b><br><span class="mu">'+(S.days[k]?S.days[k].meals.length+" öğün":"yalnızca toplam")+'</span></span><span class="num">'+v+' kcal<div class="tr" style="width:90px;margin-top:5px"><div class="fl" style="width:'+Math.min(100,v/T.kcal*100)+'%;background:'+(v>T.kcal*1.1?"#f59e0b":"#10b981")+'"></div></div></span></button>'}).join(""):'<div class="mu">Henüz kayıt yok. Öğün eklediğinde günler burada birikir.</div>';
+var dc=$("hDetail");if(!hSel||!keys[hSel]){dc.hidden=true;return}
+var d=S.days[hSel];dc.hidden=false;
+if(!d){dc.innerHTML='<div class="ct"><span>'+fmt(hSel)+'</span></div><div class="mu">Bu gün için yalnızca toplam kalori kayıtlı: '+kcalOf(hSel)+" kcal.</div>";return}
+var t=sum(d.meals);dc.innerHTML='<div class="ct"><span>'+fmt(hSel)+'</span><span class="mu num">'+Math.round(t.kcal)+' kcal</span></div><div class="row mu num" style="margin-bottom:6px"><span>P '+t.p.toFixed(0)+'g</span><span>K '+t.c.toFixed(0)+'g</span><span>Y '+t.f.toFixed(0)+'g</span><span>💧 '+(d.water||0)+' ml</span></div>'+groupHTML(d.meals,false)+(hSel===today()?"":'<button class="btn dng" id="hDel" type="button" style="margin-top:12px">Bu günü sil</button>')}
+$("hList").onclick=function(e){var b=e.target.closest("[data-h]");if(!b)return;hSel=hSel===b.dataset.h?"":b.dataset.h;history()};
+$("hDetail").onclick=function(e){if(e.target.id==="hDel"&&confirm("Bu günün kaydı silinsin mi?")){delete S.days[hSel];delete S.hist[hSel];hSel="";save();history();render()}};
+
+function add(f,meal){var m=meal||$("meal").value;S.meals.push({name:f.name,portion:f.portion||"1 porsiyon",kcal:+f.kcal||0,p:+f.p||0,c:+f.c||0,f:+f.f||0,meal:m});save();render();toast(f.name+" ("+m+") eklendi")}
+function scaled(f){var k=f.source?(+$("gram").value||100)/100:+$("mul").value||1;return Object.assign({},f,{portion:f.source?(+$("gram").value||100)+"g":(k===1?f.portion:k+"× "+f.portion),kcal:Math.round(f.kcal*k),p:f.p*k,c:f.c*k,f:f.f*k})}
+function off(p,id){var n=p.nutriments||{};if(!p.product_name||n["energy-kcal_100g"]==null)return null;return{id:id,name:p.product_name.trim()+(p.brands?" — "+p.brands.split(",")[0]:""),portion:"100g",kcal:Math.round(+n["energy-kcal_100g"]||0),p:+n.proteins_100g||0,c:+n.carbohydrates_100g||0,f:+n.fat_100g||0,cat:WD,source:"Open Food Facts"}}
+var cat="Tümü",live=[],page=1,lastQ="",dt,shown=[];
+var foods=function(){return S.customFoods.concat(DB)},isFav=function(f){return S.fav.some(function(x){return x.name===f.name&&x.portion===f.portion})};
+function search(){var q=$("q").value.trim().toLowerCase(),it=(cat===FV?S.fav:foods()).filter(function(i){return(cat==="Tümü"||cat===FV||i.cat===cat)&&(!q||i.name.toLowerCase().indexOf(q)>-1)});
+shown=(cat===FV?[]:live).concat(it).slice(0,80);$("more").style.display=live.length&&cat!==FV?"block":"none";
+if(!shown.length){$("res").innerHTML='<div class="mu">Sonuç yok. Canlı arama 3 milyondan fazla ürünü tarar.</div>';return}
+$("res").innerHTML=shown.map(function(f,i){return'<div class="fi"><button class="star'+(isFav(f)?" on":"")+'" type="button" data-f="'+i+'" aria-label="Favori">★</button><div style="flex:1"><div class="mn">'+esc(f.name)+'</div><div class="mm num">'+esc(f.portion)+" • "+Math.round(f.kcal)+" kcal • P "+(+f.p).toFixed(1)+" K "+(+f.c).toFixed(1)+" Y "+(+f.f).toFixed(1)+(f.source?" • OFF":"")+'</div></div><button class="btn pri" type="button" data-a="'+i+'">+ Ekle</button></div>'}).join("")}
+$("res").onclick=function(e){var a=e.target.closest("[data-a]"),s=e.target.closest("[data-f]");if(a)add(scaled(shown[+a.dataset.a]));if(s){var f=shown[+s.dataset.f],i=S.fav.findIndex(function(x){return x.name===f.name&&x.portion===f.portion});if(i>-1)S.fav.splice(i,1);else S.fav.unshift(f);S.fav=S.fav.slice(0,30);save();search()}};
+$("chips").innerHTML=CATS.map(function(c,i){return'<button class="chip'+(i?"":" on")+'" type="button" data-c="'+c+'">'+c+"</button>"}).join("");
+$("chips").onclick=function(e){var b=e.target.closest("[data-c]");if(!b)return;[].forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.add("on");cat=b.dataset.c;search()};
+function liveSearch(more){var q=$("q").value.trim();if(!q){toast("Önce bir şey yaz");return}if(more===true&&q===lastQ)page++;else{page=1;live=[];lastQ=q}toast("3M+ ürün taranıyor…");
+fetch("https://world.openfoodfacts.org/cgi/search.pl?search_terms="+encodeURIComponent(q)+"&search_simple=1&action=process&json=1&page_size=20&page="+page+"&fields=product_name,brands,nutriments").then(function(r){return r.json()}).then(function(d){(d.products||[]).forEach(function(p,i){var o=off(p,"o"+page+"_"+i);if(o)live.push(o)});search();toast(live.length+" canlı ürün ("+(d.count||0).toLocaleString("tr-TR")+" eşleşme)")}).catch(function(){toast("Bağlantı hatası")})}
+function barcode(c){c=String(c).replace(/\D/g,"");if(c.length<6){toast("Geçerli barkod gir");return}$("bcR").textContent="Aranıyor…";
+fetch("https://world.openfoodfacts.org/api/v2/product/"+c+".json?fields=product_name,brands,nutriments").then(function(r){return r.json()}).then(function(d){var o=d.product&&off(d.product,"b"+c);if(!o){$("bcR").textContent="Ürün bulunamadı; özel yemek olarak ekleyebilirsin.";return}live.unshift(o);cat="Tümü";search();$("bcR").textContent="Bulundu: "+o.name+". Gramı ayarlayıp listeden ekle."}).catch(function(){$("bcR").textContent="Bağlantı hatası."})}
+var bS=null,bT=null;function stopB(){clearInterval(bT);if(bS)bS.getTracks().forEach(function(t){t.stop()});bS=null;$("bv").srcObject=null;$("bv").hidden=true}
+function scanB(){if(!("BarcodeDetector" in window)){toast("Tarayıcı barkod okumayı desteklemiyor; numarayı elle gir");return}
+navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false}).then(function(s){bS=s;$("bv").srcObject=s;$("bv").hidden=false;var d=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e"]});bT=setInterval(function(){d.detect($("bv")).then(function(r){if(r.length){var c=r[0].rawValue;stopB();$("bc").value=c;barcode(c)}}).catch(function(){})},500)}).catch(function(){toast("Kamera izni yok")})}
+
+var mode="bal",lastSet={};
+$("modes").onclick=function(e){var b=e.target.closest("[data-m]");if(!b)return;[].forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.add("on");mode=b.dataset.m;suggest()};
+function suggest(){var T=targets(S.profile),C=sum(S.meals),rk=Math.max(150,T.kcal-Math.round(C.kcal)),rp=Math.max(10,Math.round(T.p-C.p));
+var budget=mode==="light"?Math.min(rk,400):Math.min(rk,850),pl=foods().filter(function(f){return f.kcal>0&&f.cat!==SM}),cb=[];
+for(var i=0;i<pl.length;i++)for(var j=i+1;j<pl.length;j++){var k=pl[i].kcal+pl[j].kcal,p=+pl[i].p+ +pl[j].p;
+if(k<=budget&&k>=budget*.4){var s;
+if(mode==="pro")s=-(p/k)*10;else if(mode==="light")s=k/budget;else s=Math.abs(k-budget*.75)/budget+Math.abs(p-Math.min(rp,budget/10))/Math.max(rp,20);
+cb.push({a:pl[i],b:pl[j],k:Math.round(k),p:p,s:s+Math.random()*.6+(lastSet[pl[i].id+pl[j].id]?.8:0)})}}
+cb.sort(function(x,y){return x.s-y.s});var pk=[],u={};cb.forEach(function(c){if(pk.length<3&&!u[c.a.id]&&!u[c.b.id]){u[c.a.id]=u[c.b.id]=1;pk.push(c)}});
+lastSet={};pk.forEach(function(c){lastSet[c.a.id+c.b.id]=1});
+$("sugL").innerHTML='<div class="mu" style="margin-top:10px">Kalan: <strong>'+rk+" kcal</strong> • Kalan protein: <strong>"+rp+"g</strong></div>"+(pk.length?"":'<div class="sb mu">Uygun kombinasyon yok; hafif bir ara öğün veya su yeterli.</div>')+pk.map(function(c,i){return'<div class="sb"><div style="font-weight:700;font-size:13.5px">'+(i+1)+". "+esc(c.a.name)+" + "+esc(c.b.name)+'</div><div class="mu num" style="margin-top:4px">'+c.k+" kcal • Protein "+c.p.toFixed(1)+'g</div><button class="btn" type="button" data-s="'+i+'" style="margin-top:8px">İkisini Ekle</button></div>'}).join("")+(pk.length?'<button class="btn" id="again" type="button" style="margin-top:10px;width:100%">🔄 Başka öneriler</button>':"");
+$("sugL").onclick=function(e){if(e.target.id==="again"){suggest();return}var b=e.target.closest("[data-s]");if(!b)return;var c=pk[+b.dataset.s],m=$("sMeal").value;add(c.a,m);add(c.b,m)}}
+
+var st=null,b64="";
+function camOn(){if(!navigator.mediaDevices){toast("Kamera desteklenmiyor");return}navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false}).then(function(s){st=s;$("vid").srcObject=s;$("vid").hidden=false}).catch(function(){toast("Kamera izni yok")})}
+function snap(){var v=$("vid");if(!v.srcObject){toast("Önce kamerayı aç");return}var c=$("cv");c.width=v.videoWidth||640;c.height=v.videoHeight||480;c.getContext("2d").drawImage(v,0,0,c.width,c.height);var u=c.toDataURL("image/jpeg",.8);b64=u.split(",")[1];$("pv").src=u;$("pv").hidden=false;st.getTracks().forEach(function(t){t.stop()});v.srcObject=null;v.hidden=true;toast("Fotoğraf yakalandı")}
+function analyze(){var k=($("key").value||S.geminiApiKey||"").trim(),b=$("aiR");S.geminiApiKey=k;save();b.hidden=false;if(!k){b.innerHTML='<span class="mu">Önce Gemini API anahtarı gir.</span>';return}if(!b64){b.innerHTML='<span class="mu">Önce fotoğraf çek veya yükle.</span>';return}b.innerHTML='<span class="mu">Analiz ediliyor…</span>';
+fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{parts:[{text:"Bu görseldeki yiyecek veya içeceği Türkçe tanımla; tahmini porsiyon, kalori, protein (g), karbonhidrat (g) ve yağ (g) değerlerini kısa ve net yaz."},{inline_data:{mime_type:"image/jpeg",data:b64}}]}]})}).then(function(r){return r.json()}).then(function(j){var t=j.candidates&&j.candidates[0]&&j.candidates[0].content.parts[0].text||j.error&&j.error.message||"Yanıt alınamadı.";b.innerHTML='<div style="white-space:pre-line;font-size:13px">'+esc(t)+"</div>"}).catch(function(){b.innerHTML='<span class="mu">API isteği başarısız.</span>'})}
+function profile(){var p=S.profile;$("pG").value=p.gender;$("pA").value=p.age;$("pH").value=p.height;$("pW").value=p.weight;$("pAc").value=String(p.activity);$("pGo").value=p.goal;$("key").value=S.geminiApiKey||"";
+var t=targets(p),hm=p.height/100,bmi=p.weight/(hm*hm),bc=bmi<18.5?"Zayıf":bmi<25?"Normal":bmi<30?"Fazla kilolu":"Obez",lo=18.5*hm*hm,hi=24.9*hm*hm;
+$("info").innerHTML="BMR: <b>"+t.bmr+"</b> kcal • Hedef: <b>"+t.kcal+"</b> kcal<br>VKİ: <b>"+bmi.toFixed(1)+"</b> ("+bc+") • Sağlıklı aralık: "+lo.toFixed(1)+"–"+hi.toFixed(1)+" kg<br>P "+t.p+"g / K "+t.c+"g / Y "+t.f+"g • Su: "+(t.water/1000).toFixed(1)+" L";wchart()}
+function wchart(){var k=Object.keys(S.wlog).sort().slice(-30);if(k.length<2){$("wChart").innerHTML='<div class="mu">Grafik için en az 2 farklı günde kilo kaydet (Profil → Kaydet).</div>';$("wDelta").textContent=k.length?S.wlog[k[0]]+" kg":"";return}
+var v=k.map(function(x){return S.wlog[x]}),mn=Math.min.apply(0,v)-1,mx=Math.max.apply(0,v)+1,pts=v.map(function(y,i){return(10+i*(300/(v.length-1))).toFixed(1)+","+(100-(y-mn)/(mx-mn)*90).toFixed(1)}).join(" "),d=v[v.length-1]-v[0];
+$("wDelta").textContent=(d>0?"+":"")+d.toFixed(1)+" kg";$("wChart").innerHTML='<svg viewBox="0 0 320 110" width="100%" role="img" aria-label="Kilo grafiği"><polyline points="'+pts+'" fill="none" stroke="url(#cg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="10" y="108" fill="#94a3b8" font-size="9">'+k[0]+'</text><text x="310" y="108" fill="#94a3b8" font-size="9" text-anchor="end">'+k[k.length-1]+"</text></svg>"}
+
+document.querySelector(".nav").onclick=function(e){var b=e.target.closest(".nb");if(!b)return;document.querySelectorAll(".nb,.tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$("t-"+b.dataset.t).classList.add("on");var t=b.dataset.t;if(t!=="search")stopB();if(t==="search")search();if(t==="profile")profile();if(t==="hist")history();if(t==="panel")render();window.scrollTo(0,0)};
+$("meals").onclick=function(e){var b=e.target.closest("[data-d]");if(!b)return;var m=S.meals.splice(+b.dataset.d,1)[0];save();render();if(m)toast(m.name+" silindi")};
+$("wAdd").onclick=function(){S.waterMl+=200;save();render()};$("wUndo").onclick=function(){S.waterMl=Math.max(0,S.waterMl-200);save();render()};
+$("reset").onclick=function(){if(!S.meals.length&&!S.waterMl)return;if(confirm("Bugünkü kayıtlar silinsin mi?")){S.meals=[];S.waterMl=0;save();render()}};
+$("q").oninput=function(){search();clearTimeout(dt);dt=setTimeout(function(){if($("q").value.trim().length>=3)liveSearch()},700)};$("q").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(dt);liveSearch()}};
+$("live").onclick=function(){liveSearch()};$("more").onclick=function(){liveSearch(true)};$("bcGo").onclick=function(){barcode($("bc").value)};$("bcScan").onclick=scanB;
+$("sug").onclick=suggest;$("camOn").onclick=camOn;$("snap").onclick=snap;$("an").onclick=analyze;
+$("up").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var u=String(r.result);b64=u.split(",")[1]||"";$("pv").src=u;$("pv").hidden=false;toast("Fotoğraf yüklendi")};r.readAsDataURL(f)};
+$("cf").onsubmit=function(e){e.preventDefault();var f={id:"c"+Date.now(),name:$("cN").value.trim(),portion:$("cP").value.trim(),kcal:+$("cK").value||0,p:+$("cPr").value||0,c:+$("cC").value||0,f:+$("cF").value||0,cat:"Özel"};S.customFoods.unshift(f);add(f,$("cM").value);this.reset();search()};
+$("pf").onsubmit=function(e){e.preventDefault();S.profile={gender:$("pG").value,age:+$("pA").value||18,height:+$("pH").value||178,weight:+$("pW").value||72,activity:+$("pAc").value||1.55,goal:$("pGo").value};S.wlog[today()]=S.profile.weight;S.geminiApiKey=$("key").value.trim();save();profile();render();toast("Profil kaydedildi")};
+$("key").onchange=function(){S.geminiApiKey=this.value.trim();save()};
+$("exp").onclick=function(){var d=JSON.parse(JSON.stringify(S));delete d.geminiApiKey;var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.download="caloriX-"+today()+".json";a.click();toast("İndirildi (API anahtarı hariç)")};
+$("imp").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result),k=S.geminiApiKey;S=Object.assign(def(),d);["meals","customFoods","fav"].forEach(function(x){if(!Array.isArray(S[x]))S[x]=[]});["hist","wlog","days"].forEach(function(x){if(!S[x]||typeof S[x]!=="object")S[x]={}});S.geminiApiKey=k;S.date=today();if(d.date!==today()){S.meals=[];S.waterMl=0}save();profile();render();toast("Veriler içe aktarıldı")}catch(x){toast("Geçersiz dosya")}};r.readAsText(f)};
+profile();render();search();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").then(reg => {
+      console.log("CaloriX SW registered", reg.scope);
+    }).catch(err => console.log("SW failed", err));
+  });
+}
+</script>
+</body></html>
